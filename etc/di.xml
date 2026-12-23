@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="UpturnStudio\Seo\Model\Change\HandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="product" xsi:type="object">UpturnStudio\Seo\Model\Handler\ProductHandler</item>
+                <item name="category" xsi:type="object">UpturnStudio\Seo\Model\Handler\CategoryHandler</item>
+                <item name="cms_page" xsi:type="object">UpturnStudio\Seo\Model\Handler\CmsPageHandler</item>
+                <item name="product_image" xsi:type="object">UpturnStudio\Seo\Model\Handler\ProductImageHandler</item>
+                <item name="redirect" xsi:type="object">UpturnStudio\Seo\Model\Handler\RedirectHandler</item>
+                <item name="robots_txt" xsi:type="object">UpturnStudio\Seo\Model\Handler\RobotsTxtHandler</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="UpturnStudio\Mcp\Model\Mcp\ToolRegistry">
+        <arguments>
+            <argument name="tools" xsi:type="array">
+                <item name="seoApplyChanges" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ApplyChangesTool</item>
+                <item name="seoAuditContent" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\AuditContentTool</item>
+                <item name="seoAuditImages" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\AuditImagesTool</item>
+                <item name="seoAuditIndexability" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\AuditIndexabilityTool</item>
+                <item name="seoAuditInternalLinks" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\AuditInternalLinksTool</item>
+                <item name="seoAuditMetadata" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\AuditMetadataTool</item>
+                <item name="seoAuditUrls" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\AuditUrlsTool</item>
+                <item name="seoDeleteRedirect" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\DeleteRedirectTool</item>
+                <item name="seoGenerateSitemap" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\GenerateSitemapTool</item>
+                <item name="seoGetEntity" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\GetEntityTool</item>
+                <item name="seoListChanges" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ListChangesTool</item>
+                <item name="seoListRedirects" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ListRedirectsTool</item>
+                <item name="seoListStoreViews" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ListStoreViewsTool</item>
+                <item name="seoProposeChanges" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ProposeChangesTool</item>
+                <item name="seoResetToDefault" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ResetToDefaultTool</item>
+                <item name="seoRevertChanges" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\RevertChangesTool</item>
+                <item name="seoSaveRedirect" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\SaveRedirectTool</item>
+                <item name="seoSetRobotsMeta" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\SetRobotsMetaTool</item>
+                <item name="seoUpdateCategoryContent" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateCategoryContentTool</item>
+                <item name="seoUpdateCategoryMeta" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateCategoryMetaTool</item>
+                <item name="seoUpdateCmsPageContent" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateCmsPageContentTool</item>
+                <item name="seoUpdateCmsPageMeta" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateCmsPageMetaTool</item>
+                <item name="seoUpdateImageAlt" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateImageAltTool</item>
+                <item name="seoUpdateProductContent" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateProductContentTool</item>
+                <item name="seoUpdateProductMeta" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateProductMetaTool</item>
+                <item name="seoUpdateRobotsTxt" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateRobotsTxtTool</item>
+                <item name="seoUpdateUrlKey" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateUrlKeyTool</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

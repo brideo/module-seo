@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="upturnstudio_seo_batch" resource="default" engine="innodb" comment="SEO Change Batches">
+        <column xsi:type="int" name="batch_id" unsigned="true" nullable="false" identity="true" comment="Batch ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="20" default="proposed" comment="Status"/>
+        <column xsi:type="varchar" name="source" nullable="false" length="64" comment="Tool that created the batch"/>
+        <column xsi:type="varchar" name="note" nullable="true" length="255" comment="Note"/>
+        <column xsi:type="int" name="created_by" unsigned="true" nullable="false" comment="Admin User ID"/>
+        <column xsi:type="int" name="applied_by" unsigned="true" nullable="true" comment="Admin User ID"/>
+        <column xsi:type="int" name="reverted_by" unsigned="true" nullable="true" comment="Admin User ID"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="applied_at" on_update="false" nullable="true" comment="Applied At"/>
+        <column xsi:type="timestamp" name="reverted_at" on_update="false" nullable="true" comment="Reverted At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="batch_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="UPTURNSTUDIO_SEO_BATCH_STORE_ID_STORE_STORE_ID"
+                    table="upturnstudio_seo_batch" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="UPTURNSTUDIO_SEO_BATCH_STORE_ID_STATUS" indexType="btree">
+            <column name="store_id"/>
+            <column name="status"/>
+        </index>
+    </table>
+    <table name="upturnstudio_seo_change" resource="default" engine="innodb" comment="SEO Changes">
+        <column xsi:type="int" name="change_id" unsigned="true" nullable="false" identity="true" comment="Change ID"/>
+        <column xsi:type="int" name="batch_id" unsigned="true" nullable="false" comment="Batch ID"/>
+        <column xsi:type="varchar" name="entity_type" nullable="false" length="32" comment="Entity Type"/>
+        <column xsi:type="varchar" name="entity_key" nullable="false" length="255" comment="Entity ID, image key or request path"/>
+        <column xsi:type="varchar" name="label" nullable="true" length="255" comment="Entity label when the change was made"/>
+        <column xsi:type="varchar" name="field" nullable="false" length="64" comment="Field"/>
+        <column xsi:type="mediumtext" name="old_value" nullable="true" comment="Value before"/>
+        <column xsi:type="boolean" name="old_is_set" nullable="false" default="0" comment="Whether the value was set at this scope, not inherited"/>
+        <column xsi:type="mediumtext" name="new_value" nullable="true" comment="Value after"/>
+        <column xsi:type="boolean" name="new_is_set" nullable="false" default="1" comment="Whether the new value is set at this scope, not inherited"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="20" default="pending" comment="Status"/>
+        <column xsi:type="text" name="message" nullable="true" comment="Why it failed or was skipped"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="change_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="UPTURNSTUDIO_SEO_CHANGE_BATCH_ID_UPTURNSTUDIO_SEO_BATCH_BATCH_ID"
+                    table="upturnstudio_seo_change" column="batch_id"
+                    referenceTable="upturnstudio_seo_batch" referenceColumn="batch_id" onDelete="CASCADE"/>
+        <index referenceId="UPTURNSTUDIO_SEO_CHANGE_ENTITY_TYPE_ENTITY_KEY" indexType="btree">
+            <column name="entity_type"/>
+            <column name="entity_key"/>
+        </index>
+    </table>
+</schema>

@@ -1,0 +1,47 @@
+{
+    "upturnstudio_seo_batch": {
+        "column": {
+            "batch_id": true,
+            "store_id": true,
+            "status": true,
+            "source": true,
+            "note": true,
+            "created_by": true,
+            "applied_by": true,
+            "reverted_by": true,
+            "created_at": true,
+            "applied_at": true,
+            "reverted_at": true
+        },
+        "index": {
+            "UPTURNSTUDIO_SEO_BATCH_STORE_ID_STATUS": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "UPTURNSTUDIO_SEO_BATCH_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "upturnstudio_seo_change": {
+        "column": {
+            "change_id": true,
+            "batch_id": true,
+            "entity_type": true,
+            "entity_key": true,
+            "label": true,
+            "field": true,
+            "old_value": true,
+            "old_is_set": true,
+            "new_value": true,
+            "new_is_set": true,
+            "status": true,
+            "message": true
+        },
+        "index": {
+            "UPTURNSTUDIO_SEO_CHANGE_ENTITY_TYPE_ENTITY_KEY": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "UPTURNSTUDIO_SEO_CHANGE_BATCH_ID_UPTURNSTUDIO_SEO_BATCH_BATCH_ID": true
+        }
+    }
+}

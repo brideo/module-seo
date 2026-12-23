@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="upturnstudio" translate="label" sortOrder="200">
+            <label>UpturnStudio</label>
+        </tab>
+        <section id="upturnstudio_seo" translate="label" type="text" sortOrder="40"
+                 showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>SEO Tools</label>
+            <tab>upturnstudio</tab>
+            <resource>UpturnStudio_Seo::config</resource>
+            <group id="mcp" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>AI Connector (MCP)</label>
+                <field id="allow_write" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Allow Tools That Change Data</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Off by default. When on, an AI client connected through the AI Connector can change metadata, content, URLs, redirects, robots.txt and sitemaps, within the connecting admin's permissions. Audits and proposals work without it. <strong>The connector's sign-in screen tells admins it grants read-only access</strong>, so only turn this on if everyone who can connect understands that is no longer true.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

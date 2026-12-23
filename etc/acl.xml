@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="UpturnStudio_Seo::root" title="SEO Tools (AI Connector)" translate="title" sortOrder="220">
+                    <resource id="UpturnStudio_Seo::read" title="Read SEO Data and Run Audits" translate="title" sortOrder="10"/>
+                    <resource id="UpturnStudio_Seo::edit" title="Propose, Apply and Revert Metadata and Content" translate="title" sortOrder="20"/>
+                    <resource id="UpturnStudio_Seo::edit_urls" title="Change URLs, Redirects and Indexing" translate="title" sortOrder="30"/>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="UpturnStudio_Seo::config" title="SEO Tools Section" translate="title"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

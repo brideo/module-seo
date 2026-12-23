@@ -1,0 +1,56 @@
+{
+    "name": "upturnstudio/module-seo",
+    "description": "SEO tools for the UpturnStudio AI connector (MCP): audits, metadata, content, redirects and indexing per store view, with preview and undo.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Brideo",
+            "homepage": "https://brideo.co.uk"
+        }
+    ],
+    "require": {
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-catalog": "*",
+        "magento/module-catalog-url-rewrite": "*",
+        "magento/module-cms": "*",
+        "magento/module-cms-url-rewrite": "*",
+        "magento/module-config": "*",
+        "magento/module-eav": "*",
+        "magento/module-robots": "*",
+        "magento/module-sitemap": "*",
+        "magento/module-store": "*",
+        "magento/module-url-rewrite": "*",
+        "upturnstudio/module-mcp": "^1.0"
+    },
+    "suggest": {
+        "mage-os/module-meta-robots-tag": "Needed to set noindex, nofollow and noarchive per page"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "UpturnStudio\\Seo\\": ""
+        }
+    },
+    "homepage": "https://github.com/brideo/module-seo",
+    "support": {
+        "issues": "https://github.com/brideo/module-seo/issues",
+        "source": "https://github.com/brideo/module-seo"
+    },
+    "keywords": [
+        "magento",
+        "magento2",
+        "mage-os",
+        "seo",
+        "mcp",
+        "ai",
+        "metadata",
+        "redirects",
+        "robots.txt",
+        "sitemap"
+    ]
+}
