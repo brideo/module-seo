@@ -22,6 +22,7 @@ abstract class AbstractTool implements ToolInterface
     protected const ACL_EDIT_URLS = 'UpturnStudio_Seo::edit_urls';
 
     protected const PAGE_TYPES = ['product', 'category', 'cms_page'];
+    protected const ELEMENT_TYPES = ['cms_block', 'widget'];
     private const MAX_LIMIT = 200;
 
     /**

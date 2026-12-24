@@ -14,10 +14,8 @@ use Magento\Framework\Exception\InputException;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Store\Api\Data\StoreInterface;
-use Magento\Store\Model\Store;
 use UpturnStudio\Seo\Model\Change\FieldValue;
 use UpturnStudio\Seo\Model\Change\HandlerInterface;
-use UpturnStudio\Seo\Model\StoreResolver;
 use UpturnStudio\Seo\Model\Text\LengthAdvice;
 use UpturnStudio\Seo\Model\Text\ValueValidator;
 use UpturnStudio\Seo\Model\Url\RedirectStorage;
@@ -48,7 +46,7 @@ class CmsPageHandler implements HandlerInterface
     /**
      * @param PageRepositoryInterface $pageRepository
      * @param GetPageByIdentifierInterface $getPageByIdentifier
-     * @param StoreResolver $storeResolver
+     * @param StoreAssignment $storeAssignment
      * @param ValueValidator $validator
      * @param LengthAdvice $lengthAdvice
      * @param UrlKeyFormatter $urlKeyFormatter
@@ -58,7 +56,7 @@ class CmsPageHandler implements HandlerInterface
     public function __construct(
         private readonly PageRepositoryInterface $pageRepository,
         private readonly GetPageByIdentifierInterface $getPageByIdentifier,
-        private readonly StoreResolver $storeResolver,
+        private readonly StoreAssignment $storeAssignment,
         private readonly ValueValidator $validator,
         private readonly LengthAdvice $lengthAdvice,
         private readonly UrlKeyFormatter $urlKeyFormatter,
@@ -101,7 +99,7 @@ class CmsPageHandler implements HandlerInterface
         } else {
             throw new InputException(__('Give the CMS page\'s "id" or "identifier".'));
         }
-        if (!array_intersect($this->storeIds($page), [Store::DEFAULT_STORE_ID, (int) $store->getId()])) {
+        if (!$this->storeAssignment->includes($this->storeIds($page), $store)) {
             throw new NoSuchEntityException(
                 __('CMS page %1 is not shown in store view "%2".', $page->getId(), $store->getCode())
             );
@@ -141,15 +139,12 @@ class CmsPageHandler implements HandlerInterface
         array $reference
     ): ?string {
         $page = $this->pageRepository->getById((int) $key);
-        $others = $this->otherStoreCodes($page, $store);
-        if ($others && ($reference['change_all_store_views'] ?? false) !== true) {
-            throw new LocalizedException(__(
-                'CMS page "%1" is also shown in: %2. CMS pages have no values per store view, so this would change it '
-                . 'there too. Set "change_all_store_views" to true if that is intended.',
-                $page->getIdentifier(),
-                implode(', ', $others)
-            ));
-        }
+        $this->storeAssignment->requireConsent(
+            sprintf('CMS page "%s"', $page->getIdentifier()),
+            $this->storeIds($page),
+            $store,
+            $reference
+        );
 
         switch ($field) {
             case 'url_key':
@@ -188,13 +183,10 @@ class CmsPageHandler implements HandlerInterface
      */
     public function getWarnings(string $key, string $field, FieldValue $new, StoreInterface $store): array
     {
-        $warnings = $this->lengthAdvice->getWarnings($field, $new->value);
-        $others = $this->otherStoreCodes($this->pageRepository->getById((int) $key), $store);
-        if ($others) {
-            $warnings[] = 'Also changes the page in: ' . implode(', ', $others) . '.';
-        }
-
-        return $warnings;
+        return array_merge(
+            $this->lengthAdvice->getWarnings($field, $new->value),
+            $this->storeAssignment->getWarnings($this->storeIds($this->pageRepository->getById((int) $key)), $store)
+        );
     }
 
     /**
@@ -211,7 +203,7 @@ class CmsPageHandler implements HandlerInterface
 
         $oldPath = (string) $page->getIdentifier();
         $newPath = (string) $value->value;
-        $storeIds = $this->shownIn($page);
+        $storeIds = $this->storeAssignment->storeIds($this->storeIds($page));
         $connection = $this->resource->getConnection();
         $connection->beginTransaction();
         try {
@@ -241,38 +233,5 @@ class CmsPageHandler implements HandlerInterface
     private function storeIds(Page $page): array
     {
         return array_map('intval', (array) $page->getStores());
-    }
-
-    /**
-     * The store views a page is really shown in.
-     *
-     * @param Page $page
-     * @return int[]
-     */
-    private function shownIn(Page $page): array
-    {
-        $assigned = $this->storeIds($page);
-        $all = array_map(static fn (StoreInterface $store): int => (int) $store->getId(), $this->storeResolver->all());
-
-        return in_array(Store::DEFAULT_STORE_ID, $assigned, true) ? $all : array_values(array_intersect($all, $assigned));
-    }
-
-    /**
-     * Codes of the other store views that show the page.
-     *
-     * @param Page $page
-     * @param StoreInterface $store
-     * @return string[]
-     */
-    private function otherStoreCodes(Page $page, StoreInterface $store): array
-    {
-        $codes = [];
-        foreach ($this->shownIn($page) as $storeId) {
-            if ($storeId !== (int) $store->getId()) {
-                $codes[] = $this->storeResolver->byId($storeId)->getCode();
-            }
-        }
-
-        return $codes;
     }
 }

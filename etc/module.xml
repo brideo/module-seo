@@ -10,6 +10,7 @@
             <module name="Magento_Cms"/>
             <module name="Magento_CmsUrlRewrite"/>
             <module name="Magento_UrlRewrite"/>
+            <module name="Magento_Widget"/>
             <module name="Magento_Sitemap"/>
             <module name="Magento_Robots"/>
             <module name="Magento_Config"/>

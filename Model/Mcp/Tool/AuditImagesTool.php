@@ -52,4 +52,12 @@ class AuditImagesTool extends AbstractAuditTool
             'content_image_without_alt',
         ];
     }
+
+    /**
+     * @inheritdoc
+     */
+    protected function entityTypes(): array
+    {
+        return [...self::PAGE_TYPES, 'cms_block'];
+    }
 }

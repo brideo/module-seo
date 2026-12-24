@@ -9,7 +9,7 @@ namespace UpturnStudio\Seo\Model\Mcp;
 use Magento\Framework\Exception\InputException;
 
 /**
- * Base for tools that set several fields of products, categories or CMS pages.
+ * Base for tools that set several fields of one kind of entity.
  */
 abstract class AbstractFieldsTool extends AbstractChangeTool
 {
@@ -27,6 +27,21 @@ abstract class AbstractFieldsTool extends AbstractChangeTool
             'change_all_store_views' => [
                 'type' => 'boolean',
                 'description' => 'Must be true to change a page that other store views show too.',
+            ],
+        ],
+        'cms_block' => [
+            'id' => ['type' => 'integer', 'description' => 'CMS block ID; or give "identifier".'],
+            'identifier' => ['type' => 'string'],
+            'change_all_store_views' => [
+                'type' => 'boolean',
+                'description' => 'Must be true to change a block that other store views show too.',
+            ],
+        ],
+        'widget' => [
+            'id' => ['type' => 'integer', 'description' => 'Widget ID; see seo_list_widgets.'],
+            'change_all_store_views' => [
+                'type' => 'boolean',
+                'description' => 'Must be true to change a widget that other store views show too.',
             ],
         ],
     ];

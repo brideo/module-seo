@@ -38,6 +38,16 @@ abstract class AbstractAuditTool extends AbstractTool
     abstract protected function issues(): array;
 
     /**
+     * Kinds of entity the audit can check.
+     *
+     * @return string[]
+     */
+    protected function entityTypes(): array
+    {
+        return self::PAGE_TYPES;
+    }
+
+    /**
      * Whether the caller can choose what kinds of page to check.
      *
      * @return bool
@@ -62,7 +72,7 @@ abstract class AbstractAuditTool extends AbstractTool
         if ($this->hasEntityTypes()) {
             $properties['entity_types'] = [
                 'type' => 'array',
-                'items' => ['type' => 'string', 'enum' => self::PAGE_TYPES],
+                'items' => ['type' => 'string', 'enum' => $this->entityTypes()],
                 'description' => 'What to check. Default: everything.',
             ];
         }
@@ -79,9 +89,9 @@ abstract class AbstractAuditTool extends AbstractTool
         if ($issue !== null && !in_array($issue, $this->issues(), true)) {
             throw new InputException(__('"issue" must be one of: %1.', implode(', ', $this->issues())));
         }
-        $types = $arguments['entity_types'] ?? self::PAGE_TYPES;
-        if (!is_array($types) || !$types || array_diff($types, self::PAGE_TYPES)) {
-            throw new InputException(__('"entity_types" can contain: %1.', implode(', ', self::PAGE_TYPES)));
+        $types = $arguments['entity_types'] ?? $this->entityTypes();
+        if (!is_array($types) || !$types || array_diff($types, $this->entityTypes())) {
+            throw new InputException(__('"entity_types" can contain: %1.', implode(', ', $this->entityTypes())));
         }
 
         $issues = new IssueList($this->limit($arguments), $this->offset($arguments), $issue);

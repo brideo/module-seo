@@ -25,7 +25,6 @@ use UpturnStudio\Seo\Model\Change\HandlerPool;
  */
 class PageSource
 {
-
     /**
      * @param ResourceConnection $resource
      * @param AttributeValues $attributeValues
@@ -39,9 +38,9 @@ class PageSource
     }
 
     /**
-     * Visible pages of one type.
+     * Visible pages, or active CMS blocks, of one type.
      *
-     * Fields are attribute codes for products and categories, and column names for CMS pages. A field the store
+     * Fields are attribute codes for products and categories, and column names for CMS pages and blocks. A field the store
      * does not have comes back as null.
      *
      * @param string $type
@@ -54,6 +53,7 @@ class PageSource
         $select = match ($type) {
             HandlerPool::PRODUCT => $this->products($store, $fields),
             HandlerPool::CATEGORY => $this->categories($store, $fields),
+            HandlerPool::CMS_BLOCK => $this->cmsBlocks($store, $fields),
             default => $this->cmsPages($store, $fields),
         };
 
@@ -298,6 +298,28 @@ class PageSource
                 $this->configuredPage(CmsPageHelper::XML_PATH_NO_COOKIES_PAGE, $store),
             ])
             ->order('e.page_id ASC');
+    }
+
+    /**
+     * Active CMS blocks.
+     *
+     * @param StoreInterface $store
+     * @param string[] $fields
+     * @return Select
+     */
+    private function cmsBlocks(StoreInterface $store, array $fields): Select
+    {
+        $connection = $this->resource->getConnection();
+        $table = $this->resource->getTableName('cms_block');
+        $columns = array_intersect($fields, array_keys($connection->describeTable($table)));
+
+        return $connection->select()
+            ->distinct()
+            ->from(['e' => $table], ['id' => 'block_id', 'identifier'] + array_combine($columns, $columns))
+            ->join(['s' => $this->resource->getTableName('cms_block_store')], 's.block_id = e.block_id', [])
+            ->where('s.store_id IN (?)', [0, (int) $store->getId()])
+            ->where('e.is_active = 1')
+            ->order('e.block_id ASC');
     }
 
     /**

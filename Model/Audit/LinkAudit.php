@@ -42,8 +42,9 @@ class LinkAudit implements AuditInterface
 
         $links = $paths = [];
         foreach ($entityTypes as $type) {
-            $nameField = $type === HandlerPool::CMS_PAGE ? 'title' : 'name';
-            $field = $type === HandlerPool::CMS_PAGE ? 'content' : 'description';
+            $isCms = in_array($type, [HandlerPool::CMS_PAGE, HandlerPool::CMS_BLOCK], true);
+            $nameField = $isCms ? 'title' : 'name';
+            $field = $isCms ? 'content' : 'description';
             foreach ($this->pageSource->getPages($type, $store, [$nameField, $field]) as $row) {
                 foreach ($this->contentParser->getInternalPaths((string) $row[$field], $baseUrls) as $path) {
                     $paths[$path] = true;
@@ -80,7 +81,7 @@ class LinkAudit implements AuditInterface
 
         return [
             'checked' => ['link' => count($links)],
-            'note' => 'Links in templates, menus, CMS blocks and widgets are not checked.',
+            'note' => 'Links in templates, menus and widgets are not checked.',
         ];
     }
 }

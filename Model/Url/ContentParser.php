@@ -11,6 +11,9 @@ namespace UpturnStudio\Seo\Model\Url;
  */
 class ContentParser
 {
+    /** A quoted attribute value. Directives such as {{store url="contact"}} have quotes of their own inside it. */
+    private const QUOTED_VALUE = '(["\'])((?:\{\{.*?\}\}|(?!\1).)*)\1';
+
     /**
      * Paths of links to pages of this store view, without leading slash, query string or fragment.
      *
@@ -21,7 +24,7 @@ class ContentParser
     public function getInternalPaths(string $html, array $baseUrls): array
     {
         $html = $this->decode($html);
-        preg_match_all('/<a\b[^>]*?\shref\s*=\s*(["\'])(.*?)\1/is', $html, $matches);
+        preg_match_all('/<a\b[^>]*?\shref\s*=\s*' . self::QUOTED_VALUE . '/is', $html, $matches);
 
         $paths = [];
         foreach ($matches[2] as $href) {
@@ -47,7 +50,7 @@ class ContentParser
         $sources = [];
         foreach ($matches[0] as $tag) {
             if (!preg_match('/\salt(\s*=|\s|\/?>)/i', $tag)) {
-                $sources[] = preg_match('/\ssrc\s*=\s*(["\'])(.*?)\1/is', $tag, $src) ? $src[2] : '';
+                $sources[] = preg_match('/\ssrc\s*=\s*' . self::QUOTED_VALUE . '/is', $tag, $src) ? $src[2] : '';
             }
         }
 

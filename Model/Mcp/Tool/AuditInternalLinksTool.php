@@ -53,4 +53,12 @@ class AuditInternalLinksTool extends AbstractAuditTool
             'product_in_no_category',
         ];
     }
+
+    /**
+     * @inheritdoc
+     */
+    protected function entityTypes(): array
+    {
+        return [...self::PAGE_TYPES, 'cms_block'];
+    }
 }

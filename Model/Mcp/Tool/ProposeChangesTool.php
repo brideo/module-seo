@@ -18,7 +18,7 @@ use UpturnStudio\Seo\Model\StoreResolver;
  */
 class ProposeChangesTool extends AbstractTool
 {
-    private const ENTITY_TYPES = [...self::PAGE_TYPES, 'product_image'];
+    private const ENTITY_TYPES = [...self::PAGE_TYPES, ...self::ELEMENT_TYPES, 'product_image'];
 
     /**
      * @param ToolGuard $guard
@@ -59,21 +59,25 @@ class ProposeChangesTool extends AbstractTool
         return [
             'changes' => ['type' => 'array', 'items' => $this->object([
                 'entity_type' => ['type' => 'string', 'enum' => self::ENTITY_TYPES],
-                'id' => ['type' => 'integer', 'description' => 'Product, category or CMS page ID.'],
+                'id' => ['type' => 'integer', 'description' => 'ID of the entity.'],
                 'sku' => ['type' => 'string', 'description' => 'In place of a product ID.'],
-                'identifier' => ['type' => 'string', 'description' => 'In place of a CMS page ID.'],
+                'identifier' => ['type' => 'string', 'description' => 'In place of a CMS page or block ID.'],
                 'image_id' => ['type' => 'integer', 'description' => 'For product_image, with the product ID or SKU.'],
                 'field' => [
                     'type' => 'string',
-                    'description' => 'All pages: meta_title, meta_description, meta_keywords, url_key, noindex, nofollow, '
+                    'description' => 'Products, categories and CMS pages: meta_title, meta_description, meta_keywords, url_key, noindex, nofollow, '
                         . 'noarchive. Products also: name, short_description, description. Categories also: name, '
-                        . 'description. CMS pages also: title, content_heading, content. Images: alt.',
+                        . 'description. CMS pages also: title, content_heading, content. '
+                        . 'CMS blocks: title, content, is_active. Widgets: title, sort_order, parameters. Images: alt.',
                 ],
-                'value' => ['type' => ['string', 'boolean'], 'description' => 'True or false for noindex and the like.'],
+                'value' => [
+                    'type' => ['string', 'boolean', 'integer', 'object'],
+                    'description' => 'True or false for noindex, is_active and the like; an object for parameters.',
+                ],
                 'use_default' => ['type' => 'boolean', 'description' => 'Remove the store view value instead.'],
                 'change_all_store_views' => [
                     'type' => 'boolean',
-                    'description' => 'Must be true to change a CMS page that other store views show too.',
+                    'description' => 'Must be true to change a CMS page, block or widget that other store views show too.',
                 ],
             ], ['entity_type', 'field'])],
             'note' => ['type' => 'string', 'description' => 'What the batch is for.'],

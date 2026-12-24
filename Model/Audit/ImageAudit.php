@@ -45,8 +45,9 @@ class ImageAudit implements AuditInterface
         }
 
         foreach ($entityTypes as $type) {
-            $nameField = $type === HandlerPool::CMS_PAGE ? 'title' : 'name';
-            $field = $type === HandlerPool::CMS_PAGE ? 'content' : 'description';
+            $isCms = in_array($type, [HandlerPool::CMS_PAGE, HandlerPool::CMS_BLOCK], true);
+            $nameField = $isCms ? 'title' : 'name';
+            $field = $isCms ? 'content' : 'description';
             foreach ($this->pageSource->getPages($type, $store, [$nameField, $field]) as $row) {
                 foreach ($this->contentParser->getImagesWithoutAlt((string) $row[$field]) as $source) {
                     $issues->add('content_image_without_alt', [

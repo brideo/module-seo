@@ -25,6 +25,22 @@ class ContentParserTest extends TestCase
         );
     }
 
+    public function testDirectivesWithQuotesInsideTheAttributeAreRead(): void
+    {
+        $html = '<a class="a" href="{{store url="contact"}}">a</a><a href="{{store url=""}}men/tees.html"><b>b</b></a>'
+            . "<a href='{{store direct_url=\"about-us\"}}'>c</a>";
+        $parser = new ContentParser();
+
+        $this->assertSame(
+            ['contact', 'men/tees.html', 'about-us'],
+            $parser->getInternalPaths($html, ['https://shop.test/'])
+        );
+        $this->assertSame(
+            ['{{media url="a/b.jpg"}}'],
+            $parser->getImagesWithoutAlt('<img src="{{media url="a/b.jpg"}}" class="c">')
+        );
+    }
+
     public function testImagesWithAnEmptyAltAreDecorative(): void
     {
         $html = '<img src="a.jpg"><img src="b.jpg" alt=""><img src="c.jpg" alt="C"><img title="alt" src="d.jpg">';

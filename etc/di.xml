@@ -7,6 +7,8 @@
                 <item name="product" xsi:type="object">UpturnStudio\Seo\Model\Handler\ProductHandler</item>
                 <item name="category" xsi:type="object">UpturnStudio\Seo\Model\Handler\CategoryHandler</item>
                 <item name="cms_page" xsi:type="object">UpturnStudio\Seo\Model\Handler\CmsPageHandler</item>
+                <item name="cms_block" xsi:type="object">UpturnStudio\Seo\Model\Handler\CmsBlockHandler</item>
+                <item name="widget" xsi:type="object">UpturnStudio\Seo\Model\Handler\WidgetHandler</item>
                 <item name="product_image" xsi:type="object">UpturnStudio\Seo\Model\Handler\ProductImageHandler</item>
                 <item name="redirect" xsi:type="object">UpturnStudio\Seo\Model\Handler\RedirectHandler</item>
                 <item name="robots_txt" xsi:type="object">UpturnStudio\Seo\Model\Handler\RobotsTxtHandler</item>
@@ -27,6 +29,8 @@
                 <item name="seoGenerateSitemap" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\GenerateSitemapTool</item>
                 <item name="seoGetEntity" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\GetEntityTool</item>
                 <item name="seoListChanges" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ListChangesTool</item>
+                <item name="seoListCmsBlocks" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ListCmsBlocksTool</item>
+                <item name="seoListWidgets" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ListWidgetsTool</item>
                 <item name="seoListRedirects" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ListRedirectsTool</item>
                 <item name="seoListStoreViews" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ListStoreViewsTool</item>
                 <item name="seoProposeChanges" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\ProposeChangesTool</item>
@@ -36,6 +40,8 @@
                 <item name="seoSetRobotsMeta" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\SetRobotsMetaTool</item>
                 <item name="seoUpdateCategoryContent" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateCategoryContentTool</item>
                 <item name="seoUpdateCategoryMeta" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateCategoryMetaTool</item>
+                <item name="seoUpdateCmsBlock" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateCmsBlockTool</item>
+                <item name="seoUpdateWidget" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateWidgetTool</item>
                 <item name="seoUpdateCmsPageContent" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateCmsPageContentTool</item>
                 <item name="seoUpdateCmsPageMeta" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateCmsPageMetaTool</item>
                 <item name="seoUpdateImageAlt" xsi:type="object">UpturnStudio\Seo\Model\Mcp\Tool\UpdateImageAltTool</item>

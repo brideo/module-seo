@@ -24,6 +24,8 @@ use UpturnStudio\Seo\Model\StoreResolver;
  */
 class GetEntityTool extends AbstractTool
 {
+    private const ENTITY_TYPES = [...self::PAGE_TYPES, ...self::ELEMENT_TYPES];
+
     /**
      * @param ToolGuard $guard
      * @param StoreResolver $storeResolver
@@ -56,7 +58,7 @@ class GetEntityTool extends AbstractTool
      */
     protected function description(): string
     {
-        return 'Returns every SEO field of one product, category or CMS page in a store view, in full, with whether each '
+        return 'Returns every field of one product, category, CMS page, CMS block or widget in a store view, in full, with whether each '
             . 'value is the store view\'s own or inherited, plus its address and image alt texts. '
             . 'Identify it by entity_type with id, sku or identifier, or by its url.';
     }
@@ -67,10 +69,10 @@ class GetEntityTool extends AbstractTool
     protected function properties(): array
     {
         return [
-            'entity_type' => ['type' => 'string', 'enum' => self::PAGE_TYPES],
+            'entity_type' => ['type' => 'string', 'enum' => self::ENTITY_TYPES],
             'id' => ['type' => 'integer'],
             'sku' => ['type' => 'string', 'description' => 'In place of a product ID.'],
-            'identifier' => ['type' => 'string', 'description' => 'In place of a CMS page ID.'],
+            'identifier' => ['type' => 'string', 'description' => 'In place of a CMS page or block ID.'],
             'url' => ['type' => 'string', 'description' => 'Address or path of the page, in place of all of the above.'],
         ];
     }
@@ -85,8 +87,8 @@ class GetEntityTool extends AbstractTool
             $arguments = $this->findByUrl($url, $store);
         }
         $type = $arguments['entity_type'] ?? null;
-        if (!in_array($type, self::PAGE_TYPES, true)) {
-            throw new InputException(__('"entity_type" must be one of: %1.', implode(', ', self::PAGE_TYPES)));
+        if (!in_array($type, self::ENTITY_TYPES, true)) {
+            throw new InputException(__('"entity_type" must be one of: %1.', implode(', ', self::ENTITY_TYPES)));
         }
 
         $handler = $this->handlerPool->get($type);
@@ -102,15 +104,17 @@ class GetEntityTool extends AbstractTool
             }
         }
 
-        $path = $this->pageSource->getPaths($type, $store, [(int) $key])[(int) $key] ?? null;
         $result = [
             'store_code' => $store->getCode(),
             'entity_type' => $type,
             'id' => (int) $key,
             'label' => $handler->getLabel($key, $store),
-            'url' => $path === null ? null : $store->getBaseUrl(UrlInterface::URL_TYPE_LINK) . $path,
             'fields' => $fields,
         ];
+        if (in_array($type, self::PAGE_TYPES, true)) {
+            $path = $this->pageSource->getPaths($type, $store, [(int) $key])[(int) $key] ?? null;
+            $result['url'] = $path === null ? null : $store->getBaseUrl(UrlInterface::URL_TYPE_LINK) . $path;
+        }
         if ($type === HandlerPool::PRODUCT) {
             $result['images'] = $this->imageLabels->getImages((int) $key, (int) $store->getId());
         }

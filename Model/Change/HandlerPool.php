@@ -16,6 +16,8 @@ class HandlerPool
     public const PRODUCT = 'product';
     public const CATEGORY = 'category';
     public const CMS_PAGE = 'cms_page';
+    public const CMS_BLOCK = 'cms_block';
+    public const WIDGET = 'widget';
     public const PRODUCT_IMAGE = 'product_image';
     public const REDIRECT = 'redirect';
     public const ROBOTS_TXT = 'robots_txt';

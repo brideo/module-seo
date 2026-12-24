@@ -23,6 +23,7 @@
         "magento/module-sitemap": "*",
         "magento/module-store": "*",
         "magento/module-url-rewrite": "*",
+        "magento/module-widget": "*",
         "upturnstudio/module-mcp": "^1.0"
     },
     "suggest": {
